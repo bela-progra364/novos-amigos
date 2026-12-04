@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Um novo amigo</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Comic+Relief:wght@400;700&family=Fredoka:wght@466&family=Patrick+Hand&family=Permanent+Marker&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: 'Comic Relief', sans-serif; 
+    }
+    
+    body {
+      /* background-color: #111; */ 
+      display: flex;
+      justify-content: center; 
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Cenario! */
+    #tela-jogo {
+      width: 100%;
+      height: 100vh;
+      background-image: url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    #personagem {
+      width: 390px;
+      display: block;
+      margin: 0 auto;
+      font-size: 140px;
+      text-align: center;
+      margin-bottom: -15px;
+      z-index: 1;
+    }
+
+    /* Caixa de Diálogo embaixo */
+    #caixa-dialogo {
+      background: #246300e7;
+      color: white;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      padding: 20px;
+      min-height: 150px;
+      /* border-top: 3px solid #fff; */
+      border-radius: 8% 8% 0 0;
+      border: none;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #nome {
+      font-weight: bold;
+      font-size: 20px;
+      color: #FFD700; /* Cor amarela pro nome */
+      margin-bottom: 8px;
+    }
+
+    #fala {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    /* Botão Próximo */
+    #btn-proximo {
+      align-self: flex-end;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #FFD700;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #btn-proximo:active { 
+     transform: scale(0.95); 
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tela-jogo">
+    <!-- Aqui aparece o personagem -->
+    <img src="" alt="" id="personagem">
+
+    <!-- Caixa de texto -->
+    <div id="caixa-dialogo">
+      <div>
+        <div id="nome"></div>
+        <div id="fala">Em um parquinho, estava um cachorro caramelo brincando</div>
+      </div>
+      <button id="btn-proximo" onclick="avancar()">Próximo!</button>
+    </div>
+  </div>
+
+  
+
+  <script>
+    // LISTINHAAAA
+    const historia = [
+      {
+        nome: "",
+        fala: "Em um parquinho, estava um cachorro caramelo brincando",
+        personagem: "",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Au, au! UMA FOLHA! AAAAHHH!! TENHO QUE BATERRRR!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Nossa! Vontade de fazer xixi... olha um poste! Vou fazer lá.",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "???",
+        fala: "EII!!",
+        personagem: "",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "???",
+        fala: "Este é meu poste!!",
+        personagem: "cao2.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Ah, desculpa. Meu nome é Caramelo, o famoso do Brasil",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Gusta",
+        fala: "Legal Caramelo, eu sou o Gusta.",
+        personagem: "cao2.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Gusta é um nome bonito. Vamos ser amigos!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "???",
+        fala: "AU, AUUU!! Posso ser amigo de cês também?",
+        personagem: "",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "AHH!! AU, AU, AUUU!! QUEM É VOCÊ?!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/736x/c2/cb/a0/c2cba0be81d136c6d14d51714d50e85f.jpg')"
+      },
+      {
+        nome: "Juninho",
+        fala: "Eu sou Juninho, o Shih-Tzu! :)",
+        personagem: "cao3.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Legal, Juninho. Tá dentro, Vamos ser amigos!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Gusta",
+        fala: "Vamos ser mega amigões!",
+        personagem: "cao2.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Maike",
+        fala: "AAAAU, AU, AU, AUUUUU!! Eu sou o Maike, posso também fazer parte? Eu também sou um Shih-Tzu!",
+        personagem: "maike.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Ah, tá bom!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Juninho",
+        fala: "Mais um Shih-Tzu no grupinho! Yayyy!!",
+        personagem: "cao3.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Gusta",
+        fala: "Vamos correr!",
+        personagem: "cao2.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Caramelo",
+        fala: "Boa ideia. Quem chegar naquela árvore primeiro GANHA! AU, AUUUUU!!!!",
+        personagem: "cao1.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+    
+      // FINALLLL!!
+      {
+        nome: "",
+        fala: "E foi assim o dia mais lindo. Afinal, Caramelo ganhou vários amigos",
+        personagem: "",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "",
+        fala: "E eles brincaram muito! :)",
+        personagem: "",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Bella",
+        fala: "Feito por Bella (Izabela) e imagens tiradas do Pinterst! Proramação Bella também!",
+        personagem: "eu.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      },
+      {
+        nome: "Bella",
+        fala: "E se gostou, pesquisa a festa dos gatitos também! Bye-bye!!",
+        personagem: "eu.png",
+        cenario: "url('https://i.pinimg.com/1200x/82/76/b1/8276b1976566f4f7e57ade0033768ca2.jpg')"
+      }
+      
+    ];
+
+    let cenaAtual = 0;
+
+    function avancar() {
+      cenaAtual++; 
+
+      if (cenaAtual < historia.length) {
+        const cena = historia[cenaAtual];
+        
+        document.getElementById("nome").innerText = cena.nome;
+        document.getElementById("fala").innerText = cena.fala;
+        // document.getElementById("personagem").innerText = cena.personagem;
+        document.getElementById("personagem").src = historia[cenaAtual].personagem;
+        
+        const tela = document.getElementById("tela-jogo");
+        if (cena.cenario.startsWith("url")) {
+          tela.style.backgroundImage = cena.cenario;
+        } else {
+          tela.style.backgroundImage = "none";
+          tela.style.backgroundColor = cena.cenario;
+        }
+
+   // 🟡 COMENTÁRIO IMPORT: Essa parte é rescunho 🟡
+  //      if (cenaAtual === historia.length - 1) {
+  //        document.getElementById("btn-proximo").innerText = "Recomeçar ↺";
+//        }
+   } else {
+        // Reinicia o jogo se clicar depois do FIM
+   // 🔴 COMENTÁRIO IMPORT DENOVO: Essa parte é rescunho 🔴
+//  cenaAtual = -1;
+        document.getElementById("btn-proximo").innerText = "FIM!";
+        avancar();
+      }
+   }
+
+    // Faz o botão ENTER funcionar no computador
+    document.addEventListener("keydown", function(evento) {
+      if (evento.key === "Enter") {
+        avancar();
+      }
+    });
+
+    
+  </script>
+
+</body>
+</html>
